@@ -1,0 +1,6 @@
+.typingText { width:max-content; max-width:100%; min-height:0; margin:0 0 24px; padding:8px 11px; overflow:hidden; border:1px solid #ffffff14; border-radius:12px; background:#ffffff09; color:#ffffffcc; font-size:clamp(.82rem,.9vw,.95rem); font-weight:500; line-height:1.45; box-shadow:inset 1px 1px 0 #ffffff0b; }
+.typingText span { background:linear-gradient(90deg,#f5edf3 76%,#e6add2); background-clip:text; -webkit-background-clip:text; color:transparent; }
+.typingText i { display:inline-block; width:2px; height:1em; margin-left:4px; vertical-align:-2px; border-radius:2px; background:linear-gradient(#ff6da8,#a96cff); box-shadow:0 0 6px #d565b755; animation:blink 1s ease-in-out infinite; }
+@keyframes blink { 50% { opacity:0; } }
+@media (max-width:640px) { .typingText { min-height:36px; max-width:300px; margin:0 auto 20px; } }
+@media (prefers-reduced-motion:reduce) { .typingText i { animation:none; } }

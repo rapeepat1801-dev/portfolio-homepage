@@ -1,0 +1,12 @@
+.glassCard { position:relative; z-index:10; width:min(44vw,760px); min-width:640px; display:grid; grid-template-columns:1.2fr .8fr; gap:clamp(24px,2.6vw,45px); align-items:center; padding:clamp(28px,2.75vw,43px); overflow:hidden; border:1px solid transparent; border-radius:clamp(28px,2.5vw,34px); background:linear-gradient(145deg,rgba(34,29,38,.84),rgba(10,9,13,.88)) padding-box,linear-gradient(145deg,#ffffff45,#ffffff13 48%,#ffffff08) border-box; backdrop-filter:blur(28px) saturate(130%); -webkit-backdrop-filter:blur(28px) saturate(130%); box-shadow:0 38px 100px #000a,0 8px 28px #0008,inset 1px 1px 0 #ffffff1f,inset -1px -1px 0 #0008; transform-style:preserve-3d; }
+.glassCard::after { content:""; position:absolute; inset:-80% -35%; pointer-events:none; background:linear-gradient(105deg,transparent 42%,#ff7fba18 47%,#ffffff4d 50%,#aa75ff24 53%,transparent 59%); transform:translateX(-65%) rotate(7deg); animation:sheen 7s ease-in-out infinite; }
+.glassCard > * { position:relative; z-index:2; }
+.cardInnerGradient { position:absolute; z-index:0; inset:0; pointer-events:none; background:linear-gradient(135deg,rgba(255,80,150,.1),transparent 34%,rgba(150,70,255,.1) 55%,rgba(255,130,70,.07) 76%,transparent); background-size:200% 200%; animation:innerDrift 11s ease-in-out infinite; }
+.glassSpotlight { position:absolute; z-index:1; top:0; left:0; width:330px; height:330px; pointer-events:none; border:1px solid #ffffff20; border-radius:50%; background:radial-gradient(circle at 42% 38%,rgba(255,255,255,.16),rgba(210,120,255,.08) 42%,rgba(255,135,175,.035) 62%,transparent 74%); box-shadow:inset 18px 18px 40px #ffffff0d,inset -18px -18px 42px #8f54b20a,0 20px 55px #0002; backdrop-filter:blur(4px) saturate(1.12) brightness(1.1); }
+@keyframes sheen { 0%,68% { transform:translateX(-65%) rotate(7deg); opacity:0; } 74% { opacity:.65; } 88%,100% { transform:translateX(65%) rotate(7deg); opacity:0; } }
+@keyframes innerDrift { 0%,100% { background-position:0% 0%; } 50% { background-position:100% 100%; } }
+
+@media (hover:none),(pointer:coarse) { .glassSpotlight { display:none; } }
+@media (max-width:1000px) { .glassCard { width:min(76vw,660px); min-width:0; } }
+@media (max-width:640px) { .glassCard { width:100%; grid-template-columns:1fr; gap:26px; padding:30px 22px; border-radius:30px; margin:auto 0; } }
+@media (prefers-reduced-motion:reduce) { .glassCard::after,.cardInnerGradient { animation:none; } }

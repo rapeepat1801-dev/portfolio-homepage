@@ -1,0 +1,25 @@
+.profileSection { min-width:0; }
+.eyebrow { margin:0 0 18px; color:#c9c2cc; font-size:.8rem; letter-spacing:.14em; }
+.avatarRing { position:relative; width:128px; height:128px; margin-bottom:27px; border-radius:50%; padding:2px; background:conic-gradient(from 0deg,var(--pink),var(--purple) 45%,var(--orange) 75%,var(--pink)); box-shadow:0 16px 38px #0007,0 0 32px #b65bd014,inset 1px 1px 0 #fff7; animation:ringTurn 9s linear infinite; }
+.avatarRing::after { content:""; position:absolute; inset:2px; z-index:0; border-radius:inherit; background:#111014; }
+.avatar { position:relative; z-index:1; width:100%; height:100%; border:3px solid #111014; border-radius:inherit; background:linear-gradient(145deg,#322735,#16141a),url('/images/profile.jpg') center/cover; animation:ringCounterTurn 9s linear infinite; }
+.profileSection h1 { margin:0 0 7px; white-space:nowrap; font-size:clamp(2rem,2.4vw,2.7rem); line-height:1.06; letter-spacing:-.03em; font-weight:575; }
+.thaiName { margin:0 0 16px; color:#cec7d1; font-size:.86rem; }
+.profileActions { display:flex; flex-wrap:wrap; gap:12px; }
+.gradientButton { position:relative; overflow:hidden; padding:1px; border-radius:17px; background:linear-gradient(110deg,#ff4d8d88,#9b5cff88,#ff884d88); transition:filter .3s,box-shadow .3s; }
+.gradientButton span { display:flex; align-items:center; justify-content:center; gap:7px; min-height:42px; padding:11px 17px; border-radius:16px; color:#f5eff6; font-size:.8rem; }
+.gradientButton span svg { width:15px; transition:transform .3s; }
+.primary span { background:linear-gradient(110deg,#2b151fe8,#291831e8,#271a17e8); }
+.secondary { background:#ffffff2b; }
+.secondary span { background:#111014ed; }
+.gradientButton:hover { filter:brightness(1.28); box-shadow:0 12px 28px #b94b8f20,0 10px 25px #0006; }
+.primary::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(110deg,transparent 35%,#ffffff20 50%,transparent 65%); transform:translateX(-120%); animation:buttonSheen 8s ease-in-out -4.4s infinite; }
+.secondary:hover { background:linear-gradient(110deg,#ff4d8d66,#9b5cff66,#ff884d55); }
+.secondary:hover span svg { transform:translateX(2px); }
+@keyframes buttonSheen { 0%,70% { transform:translateX(-120%); opacity:0; } 76% { opacity:.7; } 90%,100% { transform:translateX(120%); opacity:0; } }
+@keyframes ringTurn { to { transform:rotate(360deg); } }
+@keyframes ringCounterTurn { to { transform:rotate(-360deg); } }
+
+@media (max-width:1000px) { .profileSection h1 { font-size:clamp(2rem,4vw,2.7rem); } }
+@media (max-width:640px) { .profileSection { text-align:center; }.avatarRing { margin:0 auto 22px; width:140px; height:140px; }.profileSection h1 { font-size:clamp(1.75rem,8vw,2.25rem); white-space:normal; }.profileActions { justify-content:center; } }
+@media (prefers-reduced-motion:reduce) { .avatarRing,.avatar,.primary::after { animation:none; } }
