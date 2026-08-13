@@ -8,7 +8,7 @@ import styles from "./ProfileSection.module.css";
 export function ProfileSection() {
   const reduceMotion = useReducedMotion();
   return (
-    <div className={styles.profileSection} id="profile">
+    <div className={styles.profileSection}>
       <p className={styles.eyebrow}>สวัสดีครับ</p>
       <div className={styles.avatarRing}>
         <div className={styles.avatar} role="img" aria-label="รูปโปรไฟล์ของระพีพัฒน์" />
