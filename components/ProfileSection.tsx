@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "./motion";
 import { Mail } from "lucide-react";
 import { TypingText } from "./TypingText";
 import styles from "./ProfileSection.module.css";

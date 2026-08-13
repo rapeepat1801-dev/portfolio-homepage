@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "./motion";
 import styles from "./GalleryImage.module.css";
 
 type Props = { src: string; alt: string; className: string };

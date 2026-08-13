@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "./motion";
 import { useEffect, useRef } from "react";
 import { NavigationMenu } from "./NavigationMenu";
 import { ProfileSection } from "./ProfileSection";

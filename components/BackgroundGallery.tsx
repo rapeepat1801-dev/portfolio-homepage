@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "./motion";
 import { galleryImages } from "@/data/home";
 import { GalleryImage } from "./GalleryImage";
 import styles from "./BackgroundGallery.module.css";

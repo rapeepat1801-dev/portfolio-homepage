@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "./motion";
 import { navigationItems } from "@/data/home";
 import styles from "./NavigationMenu.module.css";
 

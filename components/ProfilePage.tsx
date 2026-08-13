@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, House } from "lucide-react";
 import styles from "./ProfilePage.module.css";
 import polish from "./ProfilePolish.module.css";
@@ -26,12 +25,12 @@ const profile = {
 };
 
 export function ProfilePage() {
-  const router = useRouter();
+  const router = useNavigate();
   return (
     <main className={styles.page}>
       <nav className={styles.topBar}>
-        <Link href="/"><House /> Home</Link>
-        <button onClick={() => router.back()}><ArrowLeft /> Back</button>
+        <Link to="/"><House /> Home</Link>
+        <button onClick={() => router(-1)}><ArrowLeft /> Back</button>
       </nav>
       <section className={styles.shell}>
         <header className={polish.leftHeader}><p>01 / PROFILE</p><h1>Profile</h1></header>
@@ -49,7 +48,7 @@ export function ProfilePage() {
           <div className={styles.skills}>
             <h3>Core Skills</h3>
             {profile.skills.map((group,index) => <article className={index===0?polish.itSupportCard:""} key={group.title}><h4>{group.title}</h4><div>{group.items.map(item => <span key={item}>{item}</span>)}</div></article>)}
-            <Link className={polish.nextButton} href="/passion">Next: Passion <ArrowRight/></Link>
+            <Link className={polish.nextButton} to="/passion">Next: Passion <ArrowRight/></Link>
           </div>
         </div>
       </section>

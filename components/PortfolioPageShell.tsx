@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, House } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "./motion";
 import { activities, certificates, education, featuredProject, pageMeta, pageOrder, type PageSlug, skillGroups } from "@/data/portfolio";
 import styles from "./PortfolioPageShell.module.css";
 
@@ -17,7 +16,7 @@ function CertificatePage() { return <div className={styles.gallery}>{certificate
 function ActivitiesPage() { return <div className={styles.gallery}>{activities.map(a=><article className={`${styles.mediaCard} ${a.featured?styles.featuredMedia:""}`} key={a.title}><div style={{backgroundImage:`linear-gradient(#09070b44,#09070b99),url(${a.image})`}}><span>Experience</span></div><h3>{a.title}</h3><p>{a.text}</p></article>)}</div>; }
 
 export function PortfolioPageShell({ slug }:{slug:PageSlug}) {
-  const router=useRouter(); const reduceMotion=useReducedMotion(); const index=pageOrder.indexOf(slug); const meta=pageMeta[slug];
+  const router=useNavigate(); const reduceMotion=useReducedMotion(); const index=pageOrder.indexOf(slug); const meta=pageMeta[slug];
   const content={profile:<ProfilePage/>,passion:<PassionPage/>,project:<ProjectPage/>,certificate:<CertificatePage/>,activities:<ActivitiesPage/>}[slug];
-  return <main className={styles.page}><nav className={styles.topNav}><Link href="/"><House/> Home</Link><button onClick={()=>router.back()}><ArrowLeft/> Back</button></nav><motion.div className={styles.shell} initial={reduceMotion?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:.45}}><header className={styles.header}><p>{meta.index} / {slug.toUpperCase()}</p><h1>{meta.title}</h1><span>{meta.eyebrow}</span></header><div className={styles.content}>{content}</div><footer className={styles.pageNav}>{index>0?<Link href={`/${pageOrder[index-1]}`}><ArrowLeft/> {pageMeta[pageOrder[index-1]].title}</Link>:<span/>}{index<pageOrder.length-1?<Link href={`/${pageOrder[index+1]}`}>{pageMeta[pageOrder[index+1]].title} <ArrowRight/></Link>:<Link href="/"><House/> Home</Link>}</footer></motion.div></main>;
+  return <main className={styles.page}><nav className={styles.topNav}><Link to="/"><House/> Home</Link><button onClick={()=>router(-1)}><ArrowLeft/> Back</button></nav><motion.div className={styles.shell} initial={reduceMotion?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:.45}}><header className={styles.header}><p>{meta.index} / {slug.toUpperCase()}</p><h1>{meta.title}</h1><span>{meta.eyebrow}</span></header><div className={styles.content}>{content}</div><footer className={styles.pageNav}>{index>0?<Link to={`/${pageOrder[index-1]}`}><ArrowLeft/> {pageMeta[pageOrder[index-1]].title}</Link>:<span/>}{index<pageOrder.length-1?<Link to={`/${pageOrder[index+1]}`}>{pageMeta[pageOrder[index+1]].title} <ArrowRight/></Link>:<Link to="/"><House/> Home</Link>}</footer></motion.div></main>;
 }
