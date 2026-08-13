@@ -10,9 +10,9 @@ export const galleryImages = [
 ];
 
 export const navigationItems = [
-  { label: "Profile", href: "#profile", icon: UserRound, color: "#ff4d9d" },
-  { label: "Passion", href: "#passion", icon: Heart, color: "#a855f7" },
-  { label: "Project", href: "#project", icon: FolderKanban, color: "#fb7185" },
-  { label: "Certificate", href: "#certificate", icon: Award, color: "#c084fc" },
-  { label: "Activities", href: "#activities", icon: UsersRound, color: "#fb923c" },
+  { label: "Profile", href: "/profile", icon: UserRound, color: "#ff4d9d" },
+  { label: "Passion", href: "/passion", icon: Heart, color: "#a855f7" },
+  { label: "Project", href: "/project", icon: FolderKanban, color: "#fb7185" },
+  { label: "Certificate", href: "/certificate", icon: Award, color: "#c084fc" },
+  { label: "Activities", href: "/activities", icon: UsersRound, color: "#fb923c" },
 ];
