@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
 import { NavigationMenu } from "./NavigationMenu";
 import { ProfileSection } from "./ProfileSection";
@@ -9,74 +9,60 @@ import styles from "./GlassProfileCard.module.css";
 export function GlassProfileCard() {
   const reduceMotion = useReducedMotion();
   const cardRef = useRef<HTMLElement>(null);
-  const rotateX = useSpring(useMotionValue(0), { stiffness: 120, damping: 18 });
-  const rotateY = useSpring(useMotionValue(0), { stiffness: 120, damping: 18 });
-  const spotX = useSpring(useMotionValue(0), { stiffness: 90, damping: 22 });
-  const spotY = useSpring(useMotionValue(0), { stiffness: 90, damping: 22 });
-  const spotOpacity = useMotionValue(0);
+  const lensRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const card = cardRef.current;
-    if (!card || reduceMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
+    const lens = lensRef.current;
+    if (!card || !lens || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     let frame: number | null = null;
     let mounted = true;
-    let clientX = 0;
-    let clientY = 0;
+    let targetX=0, targetY=0, currentX=0, currentY=0;
+    const radius=90;
+    const render = () => {
+      if (!mounted || !lensRef.current) return;
+      const lerp=reduceMotion?.32:.18;
+      currentX += (targetX-currentX)*lerp;
+      currentY += (targetY-currentY)*lerp;
+      const el=lensRef.current;
+      el.style.transform=`translate3d(${currentX-radius}px,${currentY-radius}px,0)`;
+      el.style.setProperty("--lens-x",`${currentX}px`);
+      el.style.setProperty("--lens-y",`${currentY}px`);
+      el.style.setProperty("--lens-left",`${currentX-radius}px`);
+      el.style.setProperty("--lens-top",`${currentY-radius}px`);
+      frame=Math.abs(targetX-currentX)>.1||Math.abs(targetY-currentY)>.1?requestAnimationFrame(render):null;
+    };
+    const move=(event:PointerEvent)=>{
+      if(event.pointerType==="touch") return;
+      const rect=card.getBoundingClientRect();
+      if(!rect.width||!rect.height) return;
+      lens.style.setProperty("--card-width",`${rect.width}px`);
+      lens.style.setProperty("--card-height",`${rect.height}px`);
+      lens.style.opacity="1";
+      targetX=event.clientX-rect.left; targetY=event.clientY-rect.top;
+      if(frame===null) frame=requestAnimationFrame(render);
+    };
+    const enter=(event:PointerEvent)=>{
+      const rect=card.getBoundingClientRect();
+      lens.style.setProperty("--card-width",`${rect.width}px`);
+      lens.style.setProperty("--card-height",`${rect.height}px`);
+      currentX=targetX=event.clientX-rect.left; currentY=targetY=event.clientY-rect.top;
+      lens.style.opacity="1";
+      if(frame===null) frame=requestAnimationFrame(render);
+    };
+    const leave=()=>{ if(frame!==null) cancelAnimationFrame(frame); frame=null; lens.style.opacity="0"; };
+    card.addEventListener("pointermove",move,{passive:true});
+    card.addEventListener("pointerenter",enter,{passive:true});
+    card.addEventListener("pointerleave",leave,{passive:true});
+    return()=>{ mounted=false; if(frame!==null) cancelAnimationFrame(frame); card.removeEventListener("pointermove",move); card.removeEventListener("pointerenter",enter); card.removeEventListener("pointerleave",leave); };
+  },[reduceMotion]);
 
-    const renderPointer = () => {
-      frame = null;
-      if (!mounted || !cardRef.current) return;
-      const rect = cardRef.current.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      rotateY.set(((clientX - rect.left) / rect.width - 0.5) * 4);
-      rotateX.set(-((clientY - rect.top) / rect.height - 0.5) * 4);
-      spotX.set(clientX - rect.left - 165);
-      spotY.set(clientY - rect.top - 165);
-    };
-    const handlePointerMove = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
-      clientX = event.clientX;
-      clientY = event.clientY;
-      if (frame === null) frame = window.requestAnimationFrame(renderPointer);
-    };
-    const handlePointerEnter = () => spotOpacity.set(1);
-    const handlePointerLeave = () => {
-      if (frame !== null) window.cancelAnimationFrame(frame);
-      frame = null;
-      rotateX.set(0);
-      rotateY.set(0);
-      spotOpacity.set(0);
-    };
-
-    card.addEventListener("pointermove", handlePointerMove, { passive: true });
-    card.addEventListener("pointerenter", handlePointerEnter, { passive: true });
-    card.addEventListener("pointerleave", handlePointerLeave, { passive: true });
-    return () => {
-      mounted = false;
-      if (frame !== null) window.cancelAnimationFrame(frame);
-      card.removeEventListener("pointermove", handlePointerMove);
-      card.removeEventListener("pointerenter", handlePointerEnter);
-      card.removeEventListener("pointerleave", handlePointerLeave);
-      rotateX.set(0);
-      rotateY.set(0);
-      spotOpacity.set(0);
-    };
-  }, [reduceMotion, rotateX, rotateY, spotOpacity, spotX, spotY]);
-
-  return (
-    <motion.section
-      ref={cardRef}
-      className={styles.glassCard}
-      aria-label="แนะนำตัวและเมนูหลัก"
-      style={{ rotateX, rotateY, transformPerspective: 1000 }}
-      animate={reduceMotion ? undefined : { y: [-6, 6, -6] }}
-      transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-    >
-      <div className={styles.cardInnerGradient} aria-hidden="true" />
-      <motion.div className={styles.glassSpotlight} aria-hidden="true" style={{ x: spotX, y: spotY, opacity: spotOpacity }} />
-      <ProfileSection />
-      <NavigationMenu />
-    </motion.section>
-  );
+  return <motion.section ref={cardRef} className={styles.glassCard} aria-label="แนะนำตัวและเมนูหลัก"
+    animate={reduceMotion?undefined:{y:[0,-1.5,0]}} transition={{duration:9,repeat:Infinity,ease:"easeInOut"}}>
+    <div ref={lensRef} className={styles.liquidLens} aria-hidden="true">
+      <div className={styles.magnifiedScene}><ProfileSection/><NavigationMenu/></div>
+      <span className={styles.lensReflection}/>
+    </div>
+    <div className={styles.cardContent}><ProfileSection/><NavigationMenu/></div>
+  </motion.section>;
 }

@@ -7,7 +7,13 @@
   padding: clamp(24px,4vw,58px);
   background: radial-gradient(circle at 50% 45%,#21151f 0,#080809 50%,#030304 100%);
 }
+.scrollIndicator { position:absolute; z-index:12; bottom:clamp(7px,1.2vw,18px); left:50%; display:grid; justify-items:center; gap:1px; color:rgba(255,255,255,.48); font-size:.63rem; letter-spacing:.12em; transform:translateX(-50%); animation:softPulse 3.2s ease-in-out infinite; pointer-events:none; }
+.scrollIndicator span { display:flex; align-items:center; gap:6px; white-space:nowrap; }
+.scrollIndicator svg { width:12px; height:12px; }
+@keyframes softPulse { 0%,100% { opacity:.42; } 50% { opacity:.75; } }
 
 @media (max-width:640px) {
   .homeShell { min-height:100svh; padding:26px 20px; overflow:auto; }
+  .scrollIndicator { display:none; }
 }
+@media (prefers-reduced-motion:reduce) { .scrollIndicator { animation:none; opacity:.55; } }
