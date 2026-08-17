@@ -1,18 +1,11 @@
-import { Award, FolderKanban, Heart, UserRound, UsersRound } from "lucide-react";
-
-export const galleryImages = [
-  { src: "/images/gallery/01.jpg", alt: "ซ่อมและตรวจสอบคอมพิวเตอร์", className: "gallery-a" },
-  { src: "/images/gallery/02.jpg", alt: "ประกอบคอมพิวเตอร์", className: "gallery-b" },
-  { src: "/images/gallery/03.jpg", alt: "ติดตั้งระบบ Network และ LAN", className: "gallery-c" },
-  { src: "/images/gallery/04.jpg", alt: "ออกแบบเว็บไซต์", className: "gallery-d" },
-  { src: "/images/gallery/05.jpg", alt: "ประสบการณ์กิจกรรม", className: "gallery-e" },
-  { src: "/images/gallery/06.jpg", alt: "ใบประกาศและรางวัล", className: "gallery-f" },
-];
-
-export const navigationItems = [
-  { label: "Profile", href: "/profile", icon: UserRound, color: "#ff4d9d" },
-  { label: "Passion", href: "/passion", icon: Heart, color: "#a855f7" },
-  { label: "Project", href: "/project", icon: FolderKanban, color: "#fb7185" },
-  { label: "Certificate", href: "/certificate", icon: Award, color: "#c084fc" },
-  { label: "Activities", href: "/activities", icon: UsersRound, color: "#fb923c" },
-];
+import { Award,FolderKanban,Heart,UserRound,UsersRound } from "lucide-react";
+export const galleryImages=[
+{src:"/images/home/pc-repair.jpg",alt:"งานซ่อมและตรวจสอบคอมพิวเตอร์",className:"topLeft"},
+{src:"/images/home/robotics.jpg",alt:"กิจกรรมหุ่นยนต์และเทคโนโลยี",className:"topCenter"},
+{src:"/images/home/web-competition.jpg",alt:"การแข่งขันด้านเทคโนโลยี",className:"topRight"},
+{src:"/images/home/hardware.jpg",alt:"ตรวจสอบฮาร์ดแวร์คอมพิวเตอร์",className:"rightMiddle"},
+{src:"/images/home/technical-activity.jpg",alt:"กิจกรรมด้านคอมพิวเตอร์",className:"bottomLeft"},
+{src:"/images/home/network.jpg",alt:"งานระบบเครือข่ายและสาย LAN",className:"bottomCenterLeft"},
+{src:"/images/home/field-wiring.jpg",alt:"งานเดินสายระบบภาคสนาม",className:"bottomCenterRight"},
+{src:"/images/home/photography.jpg",alt:"กิจกรรมถ่ายภาพและงานสร้างสรรค์",className:"bottomRight"}];
+export const navigationItems=[{label:"Profile",href:"/profile",icon:UserRound},{label:"Passion",href:"/passion",icon:Heart},{label:"Project",href:"/project",icon:FolderKanban},{label:"Certificate",href:"/certificate",icon:Award},{label:"Activities",href:"/activities",icon:UsersRound}];

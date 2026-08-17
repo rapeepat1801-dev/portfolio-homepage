@@ -24,12 +24,12 @@ export const education = [
 ];
 
 export const activities = [
-  {title:"Computer Maintenance",text:"Experience repairing, maintaining and assembling computers.",image:"/images/activities/01.jpg",featured:true},
-  {title:"School Computer Improvement",text:"Helped improve and assemble approximately 20 computers for school use.",image:"/images/activities/02.jpg",featured:true},
-  {title:"Network & LAN",text:"Hands-on LAN cabling, RJ45 termination, cable testing and basic network setup.",image:"/images/activities/03.jpg",featured:true},
-  {title:"Robotics",text:"Experience with LEGO EV3 robotics and programming-related activities.",image:"/images/activities/04.jpg"},
-  {title:"Technology Support",text:"Supported technology and audiovisual activities.",image:"/images/activities/05.jpg"},
-  {title:"Volunteer & School Activities",text:"Participated in supporting school and volunteer initiatives.",image:"/images/activities/06.jpg"},
+  {title:"Computer Hardware & Repair",text:"Hands-on experience in computer maintenance, component installation, and troubleshooting.",image:"/images/activities/hardware-repair.jpg",featured:true},
+  {title:"School Computer Improvement",text:"Helped improve and assemble approximately 20 computers for school use.",image:"/images/activities/computer-maintenance.jpg",featured:true},
+  {title:"Technical Activities",text:"Practical computer work and collaborative technical learning.",image:"/images/activities/technical-learning.jpg",featured:true},
+  {title:"Competition Experience",text:"Participated in student skills and technology-related competitions.",image:"/images/activities/competition.jpg"},
+  {title:"Awards & Recognition",text:"Recognition received through verified school activities and participation.",image:"/images/activities/recognition.jpg"},
+  {title:"Team & School Activities",text:"Participated in collaborative school, event, and community activities.",image:"/images/activities/team-activity.jpg"},
 ];
 
 export const certificates = ["Web Application","Robotics","IT / Technology","Training & Learning","Leadership","Activities"].map((category,index)=>({category,image:`/images/certificates/${String(index+1).padStart(2,"0")}.jpg`}));
